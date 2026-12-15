@@ -1,8 +1,14 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080D1A;
+  --foreground: #EAF6FF;
+
+  --surface: #151F38;
+  --primary: #22D3EE;
+  --secondary: #8B5CF6;
+  --accent: #2563EB;
 }
 
 @theme inline {
@@ -12,15 +18,68 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Selection */
+::selection {
+  background: var(--primary);
+  color: #080D1A;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080D1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263957;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Neon glow utilities */
+.glow-cyan {
+  box-shadow: 0 0 15px #22D3EE55;
+}
+
+.glow-violet {
+  box-shadow: 0 0 15px #8B5CF655;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(21, 31, 56, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+/* Neon hover */
+.neon-hover {
+  transition: all 0.3s ease;
+}
+
+.neon-hover:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 18px #22D3EE33;
+  transform: translateY(-4px);
 }
